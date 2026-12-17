@@ -21,6 +21,10 @@ if.app-id = 'com.mitchellh.ghostty'
 run = ['move-node-to-workspace 1', 'layout accordion']
 
 [[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = ['move-node-to-workspace 1', 'layout accordion']
+
+[[on-window-detected]]
 if.app-id = 'com.cmuxterm.app'
 run = 'move-node-to-workspace 4'
 
@@ -149,7 +153,7 @@ alt-b = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-l
 alt-f = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh com.apple.finder'
 alt-t = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh com.microsoft.teams2'
 alt-o = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh com.microsoft.Outlook'
-alt-r = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh com.microsoft.rdc.macos'
+alt-r = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh com.superlogical.rex'
 alt-u = 'exec-and-forget /Users/andrei.moraru/Andrei/dotfiles/scripts/focus-or-launch.sh ai.unsloth.studio'
 
 # Reload config
