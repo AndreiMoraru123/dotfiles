@@ -69,3 +69,18 @@
 -- hl.gesture({ fingers = 3, direction = "right", action = "unset" })
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
+
+-- Allow ZSA Voyager Navigator trackpad to scroll while holding keys on the Voyager.
+hl.config({
+  input = {
+    touchpad = {
+      disable_while_typing = false,
+    },
+  },
+})
+
+-- ZSA Voyager Navigator trackpad: smooth scroll factor above Omarchy's 0.4 default.
+hl.device({
+  name = "zsa-technology-labs-voyager-touchpad",
+  scroll_factor = 1.0,
+})

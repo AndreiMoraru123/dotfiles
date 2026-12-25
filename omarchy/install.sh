@@ -45,6 +45,18 @@ if command -v keyd >/dev/null 2>&1; then
   sudo systemctl enable --now keyd
 fi
 
+if [ -f "$DIR/modprobe/nohidpp.conf" ]; then
+  echo "==> Installing /etc/modprobe.d/nohidpp.conf for Logitech G305 scroll (requires sudo)"
+  sudo install -Dm644 "$DIR/modprobe/nohidpp.conf" /etc/modprobe.d/nohidpp.conf
+fi
+
+if [ -f "$DIR/firefox/user.js" ]; then
+  for prof in ~/.config/mozilla/firefox/*.default-release ~/.mozilla/firefox/*.default-release; do
+    [ -d "$prof" ] || continue
+    grep -Fq 'general.autoScroll' "$prof/user.js" 2>/dev/null || cat "$DIR/firefox/user.js" >> "$prof/user.js"
+  done
+fi
+
 if command -v hyprctl >/dev/null 2>&1; then
   hyprctl reload
   hyprctl configerrors
