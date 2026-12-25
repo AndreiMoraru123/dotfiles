@@ -52,7 +52,7 @@ o.window("^folio$", { workspace = "4" })
 o.window("^firefox$", { workspace = "11" })
 o.window("^dev\\.zed\\.Zed$", { workspace = "12" })
 o.window("^antigravity-ide$", { workspace = "13" })
-o.window("^Antigravity$", { workspace = "14" })
+o.window("^(antigravity|Antigravity)$", { workspace = "14" })
 o.window("^chrome-x\\.com__.*", { workspace = "15" })
 
 -- LG TV (DP-1): 21-25 (bar labels 1, 2...)
