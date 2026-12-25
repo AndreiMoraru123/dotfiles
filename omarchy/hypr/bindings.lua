@@ -169,6 +169,8 @@ o.bind("ALT + M", "Minimize window", "omarchy-hyprland-window-minimize")
 o.bind("ALT + SHIFT + M", "Toggle minimized scratchpad", hl.dsp.workspace.toggle_special("minimized"))
 -- Replaces Omarchy's default SUPER+SHIFT+M (Spotify) with YouTube Music (Pear Desktop)
 o.rebind("SUPER + SHIFT + M", "YouTube Music", "~/.local/bin/focus-or-launch.sh 'youtube-music|com\\.github\\.th-ch\\.youtube-music|YouTube Music' youtube-music")
+-- Replaces Omarchy's default SUPER+SHIFT+X (always new X window) with focus-or-launch
+o.rebind("SUPER + SHIFT + X", "X", "~/.local/bin/focus-or-launch.sh '^chrome-x\\.com__.*' omarchy-launch-webapp https://x.com/")
 o.bind("ALT + grave", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
 
 o.bind("ALT + mouse:272", "Move window", hl.dsp.window.drag(), { mouse = true })
