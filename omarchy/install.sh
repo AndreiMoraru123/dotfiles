@@ -21,6 +21,9 @@ echo "==> Installing Zed & Antigravity IDE configs"
 mkdir -p ~/.config/zed ~/.config/"Antigravity IDE"/User
 cp "$DIR/zed/settings.json" ~/.config/zed/settings.json
 cp "$DIR/antigravity-ide/settings.json" ~/.config/"Antigravity IDE"/User/settings.json
+cp "$DIR/flags/chrome-flags.conf" ~/.config/chrome-flags.conf
+cp "$DIR/flags/youtube-music-flags.conf" ~/.config/youtube-music-flags.conf
+cp "$DIR/flags/antigravity-ide-flags.conf" ~/.config/antigravity-ide-flags.conf
 
 echo "==> Installing focus-or-launch.sh"
 install -Dm755 "$DIR/scripts/focus-or-launch.sh" ~/.local/bin/focus-or-launch.sh
