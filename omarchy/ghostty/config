@@ -1,0 +1,8 @@
+# Managed by Omarchy Migration Kit (from AndreiMoraru123/dotfiles)
+background-opacity = 0.7
+background-blur-radius = 20
+
+theme = Vesper
+
+font-family = "Iosevka Mayukai Original"
+font-size = 12

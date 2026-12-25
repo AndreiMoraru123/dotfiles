@@ -1,0 +1,33 @@
+{
+  "workbench.colorTheme": "Mayukai Dark",
+  "editor.fontFamily": "'Iosevka Mayukai Original', monospace",
+  "editor.fontSize": 15,
+  "editor.fontLigatures": true,
+  "editor.lineNumbers": "relative",
+  "editor.rulers": [120],
+  "editor.mouseWheelZoom": true,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.minimap.enabled": true,
+  "editor.cursorBlinking": "blink",
+  "editor.formatOnSave": false,
+  "terminal.integrated.fontFamily": "'Iosevka Mayukai Original', monospace",
+  "terminal.integrated.fontSize": 14,
+  "git.autofetch": true,
+  "clice.enable": true,
+  "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+  "vscode-neovim.afterInitConfig": [
+    "set clipboard+=unnamedplus"
+  ],
+  "extensions.experimental.affinity": {
+    "asvetliakov.vscode-neovim": 1
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  }
+}

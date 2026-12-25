@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "==> Installing Hyprland configs"
+mkdir -p ~/.config/hypr
+cp "$DIR"/hypr/*.lua ~/.config/hypr/
+
+echo "==> Installing monitor layout & scaling"
+mkdir -p ~/.local/state/omarchy/monitors
+cp "$DIR/monitors/settings" ~/.local/state/omarchy/monitors/settings
+
+echo "==> Installing terminal & font configs"
+mkdir -p ~/.config/foot ~/.config/ghostty ~/.config/fontconfig/conf.d
+cp "$DIR/foot/foot.ini" ~/.config/foot/foot.ini
+cp "$DIR/ghostty/config" ~/.config/ghostty/config
+cp "$DIR/fontconfig/60-iosevka-text.conf" ~/.config/fontconfig/conf.d/60-iosevka-text.conf
+
+echo "==> Installing Zed & Antigravity IDE configs"
+mkdir -p ~/.config/zed ~/.config/"Antigravity IDE"/User
+cp "$DIR/zed/settings.json" ~/.config/zed/settings.json
+cp "$DIR/antigravity-ide/settings.json" ~/.config/"Antigravity IDE"/User/settings.json
+
+echo "==> Installing focus-or-launch.sh"
+install -Dm755 "$DIR/scripts/focus-or-launch.sh" ~/.local/bin/focus-or-launch.sh
+
+echo "==> Installing Rex systemd Tailscale drop-in"
+mkdir -p ~/.config/systemd/user/rex.service.d
+cp "$DIR/systemd/rex-tailscale.conf" ~/.config/systemd/user/rex.service.d/tailscale.conf
+
+echo "==> Applying Omarchy defaults & GTK fonts"
+omarchy default browser firefox || true
+omarchy default editor zed || true
+omarchy default agent --select agy || true
+omarchy font set "Iosevka Mayukai Original" || true
+gsettings set org.gnome.desktop.interface font-name 'Iosevka Aile 11' || true
+gsettings set org.gnome.desktop.interface document-font-name 'Iosevka Aile 12' || true
+gsettings set org.gnome.desktop.interface monospace-font-name 'Iosevka Mayukai Original 11' || true
+
+if command -v keyd >/dev/null 2>&1; then
+  echo "==> Installing /etc/keyd/voyager.conf (requires sudo)"
+  sudo install -Dm644 "$DIR/keyd/voyager.conf" /etc/keyd/voyager.conf
+  sudo keyd check /etc/keyd/voyager.conf
+  sudo systemctl enable --now keyd
+fi
+
+if command -v hyprctl >/dev/null 2>&1; then
+  hyprctl reload
+  hyprctl configerrors
+fi
+
+echo "==> Done!"
