@@ -36,11 +36,12 @@ o.window("^com\\.mitchellh\\.ghostty$", { workspace = "2" })
 o.window("^chrome-web\\.whatsapp\\.com__-Default$", { workspace = "3" })
 o.window("^folio$", { workspace = "4" })
 
--- 4K Samsung Monitor (HDMI-A-1): 11-20 (bar labels 1, 2, 3, 4...)
+-- 4K Samsung Monitor (HDMI-A-1): 11-20 (bar labels 1, 2, 3, 4, 5...)
 o.window("^firefox$", { workspace = "11" })
 o.window("^dev\\.zed\\.Zed$", { workspace = "12" })
 o.window("^antigravity-ide$", { workspace = "13" })
 o.window("^Antigravity$", { workspace = "14" })
+o.window("^chrome-x\\.com__-Default$", { workspace = "15" })
 
 -- LG TV (DP-1): 21-30 (bar labels 1, 2...)
 o.window("^com\\.github\\.th-ch\\.youtube-music$", { workspace = "21" })
