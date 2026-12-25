@@ -29,4 +29,18 @@ require("hypr.autostart")
 require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
--- o.window("qemu", { workspace = "5" })
+-- Persistent per-app workspaces (each app gets its own workspace on its monitor):
+-- Laptop (eDP-1): 1-10
+o.window("^(foot|org\\.codeberg\\.dnkl\\.foot)$", { workspace = "1" })
+o.window("^com\\.mitchellh\\.ghostty$", { workspace = "2" })
+o.window("^chrome-web\\.whatsapp\\.com__-Default$", { workspace = "3" })
+o.window("^Antigravity$", { workspace = "4" })
+o.window("^folio$", { workspace = "5" })
+
+-- 4K Samsung Monitor (HDMI-A-1): 11-20 (bar labels 1, 2, 3...)
+o.window("^firefox$", { workspace = "11" })
+o.window("^dev\\.zed\\.Zed$", { workspace = "12" })
+o.window("^antigravity-ide$", { workspace = "13" })
+
+-- LG TV (DP-1): 21-30 (bar labels 1, 2...)
+o.window("^com\\.github\\.th-ch\\.youtube-music$", { workspace = "21" })
