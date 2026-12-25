@@ -29,19 +29,31 @@ require("hypr.autostart")
 require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
+-- Bind each monitor's workspace block so window rules always land on the right
+-- screen regardless of which monitor is currently focused (falls back gracefully when undocked).
+for ws = 1, 5 do
+  hl.workspace_rule({ workspace = tostring(ws), monitor = "eDP-1" })
+end
+for ws = 11, 15 do
+  hl.workspace_rule({ workspace = tostring(ws), monitor = "HDMI-A-1" })
+end
+for ws = 21, 25 do
+  hl.workspace_rule({ workspace = tostring(ws), monitor = "DP-1" })
+end
+
 -- Persistent per-app workspaces (each app gets its own workspace on its monitor):
--- Laptop (eDP-1): 1-10
+-- Laptop (eDP-1): 1-5
 o.window("^(foot|org\\.codeberg\\.dnkl\\.foot)$", { workspace = "1" })
 o.window("^com\\.mitchellh\\.ghostty$", { workspace = "2" })
-o.window("^chrome-web\\.whatsapp\\.com__-Default$", { workspace = "3" })
+o.window("^chrome-web\\.whatsapp\\.com__.*", { workspace = "3" })
 o.window("^folio$", { workspace = "4" })
 
--- 4K Samsung Monitor (HDMI-A-1): 11-20 (bar labels 1, 2, 3, 4, 5...)
+-- 4K Samsung Monitor (HDMI-A-1): 11-15 (bar labels 1, 2, 3, 4, 5)
 o.window("^firefox$", { workspace = "11" })
 o.window("^dev\\.zed\\.Zed$", { workspace = "12" })
 o.window("^antigravity-ide$", { workspace = "13" })
 o.window("^Antigravity$", { workspace = "14" })
-o.window("^chrome-x\\.com__-Default$", { workspace = "15" })
+o.window("^chrome-x\\.com__.*", { workspace = "15" })
 
--- LG TV (DP-1): 21-30 (bar labels 1, 2...)
+-- LG TV (DP-1): 21-25 (bar labels 1, 2...)
 o.window("^com\\.github\\.th-ch\\.youtube-music$", { workspace = "21" })
