@@ -35,3 +35,13 @@
 
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
+
+-- Samsung 4K (HDMI-A-1): use a VESA CVT-RB 4K60 PC modeline (59.97 Hz) instead of
+-- the default CEA TV VIC 97 60.00 Hz timing, so the Samsung switches to true full-range
+-- PC RGB instead of washed-out TV range.
+hl.monitor({
+  output = "HDMI-A-1",
+  mode = "modeline 533.00 3840 3888 3920 4000 2160 2163 2168 2222 +hsync -vsync",
+  position = "2816x0",
+  scale = 1.5,
+})
