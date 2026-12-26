@@ -44,7 +44,7 @@ end
 -- Persistent per-app workspaces (each app gets its own workspace on its monitor):
 -- Laptop (eDP-1): 1-5
 o.window("^(foot|org\\.codeberg\\.dnkl\\.foot)$", { workspace = "1" })
-o.window("^com\\.mitchellh\\.ghostty$", { workspace = "2" })
+o.window("^com\\.mitchellh\\.ghostty$", { workspace = "2", group = "set" })
 o.window("^chrome-web\\.whatsapp\\.com__.*", { workspace = "3" })
 o.window("^folio$", { workspace = "4" })
 

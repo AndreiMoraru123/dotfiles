@@ -180,8 +180,8 @@ o.bind("ALT + mouse_up", "Scroll active workspace backward", hl.dsp.focus({ work
 
 -- Focus-or-launch app shortcuts
 o.bind("ALT + B", "Firefox (Default)", "~/.local/bin/focus-or-launch.sh 'firefox' firefox")
-o.bind("ALT + G", "Ghostty (focus or launch)", "~/.local/bin/focus-or-launch.sh 'com\\.mitchellh\\.ghostty|ghostty' ghostty")
-o.bind("ALT + SHIFT + G", "Ghostty (new window)", { launch = "ghostty" })
+o.bind("ALT + G", "Ghostty (focus or launch)", "~/.local/bin/focus-or-launch.sh 'com\\.mitchellh\\.ghostty|ghostty' uwsm-app -- ghostty")
+o.bind("ALT + SHIFT + G", "Ghostty (new grouped window)", "~/.local/bin/focus-or-launch.sh --new-grouped 2 'com\\.mitchellh\\.ghostty|ghostty' uwsm-app -- ghostty")
 o.bind("ALT + T", "Terminal (focus or launch)", "~/.local/bin/focus-or-launch.sh '^foot$|org\\.codeberg\\.dnkl\\.foot|org\\.omarchy\\.agent' omarchy-launch-terminal")
 o.bind("ALT + SHIFT + T", "Terminal (new window)", o.launch_terminal())
 o.bind("ALT + Z", "Zed Editor", "~/.local/bin/focus-or-launch.sh 'dev\\.zed\\.Zed|zed' zeditor")
