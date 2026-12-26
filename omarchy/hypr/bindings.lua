@@ -186,7 +186,6 @@ o.bind("ALT + T", "Terminal (focus or launch)", "~/.local/bin/focus-or-launch.sh
 o.bind("ALT + SHIFT + T", "Terminal (new window)", o.launch_terminal())
 o.bind("ALT + Z", "Zed Editor", "~/.local/bin/focus-or-launch.sh 'dev\\.zed\\.Zed|zed' zeditor")
 o.bind("ALT + A", "Antigravity App", "~/.local/bin/focus-or-launch.sh 'antigravity($|-app)|Antigravity$' antigravity")
-o.bind("ALT + E", "Antigravity IDE", "~/.local/bin/focus-or-launch.sh 'antigravity-ide|Antigravity IDE' antigravity-ide")
 o.bind("ALT + F", "Files (Folio)", "~/.local/bin/focus-or-launch.sh '^folio$' folio")
 o.bind("ALT + W", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
 

@@ -17,13 +17,11 @@ cp "$DIR/foot/foot.ini" ~/.config/foot/foot.ini
 cp "$DIR/ghostty/config" ~/.config/ghostty/config
 cp "$DIR/fontconfig/60-iosevka-text.conf" ~/.config/fontconfig/conf.d/60-iosevka-text.conf
 
-echo "==> Installing Zed & Antigravity IDE configs"
-mkdir -p ~/.config/zed ~/.config/"Antigravity IDE"/User
+echo "==> Installing Zed & browser/app flags"
+mkdir -p ~/.config/zed
 cp "$DIR/zed/settings.json" ~/.config/zed/settings.json
-cp "$DIR/antigravity-ide/settings.json" ~/.config/"Antigravity IDE"/User/settings.json
 cp "$DIR/flags/chrome-flags.conf" ~/.config/chrome-flags.conf
 cp "$DIR/flags/youtube-music-flags.conf" ~/.config/youtube-music-flags.conf
-cp "$DIR/flags/antigravity-ide-flags.conf" ~/.config/antigravity-ide-flags.conf
 
 echo "==> Installing focus-or-launch.sh"
 install -Dm755 "$DIR/scripts/focus-or-launch.sh" ~/.local/bin/focus-or-launch.sh
