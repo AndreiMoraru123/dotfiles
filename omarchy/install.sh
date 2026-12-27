@@ -17,9 +17,10 @@ cp "$DIR/foot/foot.ini" ~/.config/foot/foot.ini
 cp "$DIR/ghostty/config" ~/.config/ghostty/config
 cp "$DIR/fontconfig/60-iosevka-text.conf" ~/.config/fontconfig/conf.d/60-iosevka-text.conf
 
-echo "==> Installing Zed & browser/app flags"
+echo "==> Symlinking Zed configs & installing browser/app flags"
 mkdir -p ~/.config/zed
-cp "$DIR/zed/settings.json" ~/.config/zed/settings.json
+ln -sfn "$DIR/../zed/settings.json" ~/.config/zed/settings.json
+ln -sfn "$DIR/../zed/keymap.json" ~/.config/zed/keymap.json
 cp "$DIR/flags/chrome-flags.conf" ~/.config/chrome-flags.conf
 cp "$DIR/flags/youtube-music-flags.conf" ~/.config/youtube-music-flags.conf
 

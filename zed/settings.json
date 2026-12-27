@@ -58,20 +58,20 @@
     },
   },
   "agent_servers": {
+    "antigravity-acp": {
+      "type": "registry",
+    },
     "claude-acp": {
       "default_config_options": {
         "mode": "auto",
         "fast": false,
         "effort": "medium",
-        "model": "opus"
+        "model": "opus",
       },
       "type": "registry",
     },
   },
   "terminal": {
-    "env": {
-      "PATH": "\"...:/usr/bin:/bin:...\"",
-    },
     "font_size": 18.0,
     "font_family": "Iosevka Mayukai Original",
     "blinking": "on",
@@ -111,6 +111,7 @@
     "dark": "Zed (Default)",
   },
   "base_keymap": "VSCode",
+  "ui_font_family": "Iosevka Aile",
   "ui_font_size": 18.0,
   "buffer_font_size": 18.0,
   "theme": {
