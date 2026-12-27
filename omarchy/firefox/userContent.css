@@ -1,0 +1,29 @@
+/* Increase GitHub code font size so condensed Iosevka Mayukai Original reads cleanly */
+@-moz-document domain("github.com") {
+  /* Modern React blob viewer, selection overlay, and line numbers */
+  .react-code-text,
+  .react-line-number,
+  .react-blob-textarea,
+  #read-only-cursor-text-area,
+  .read-only-cursor-text-area,
+  /* PR diffs, commit diffs, blame, and legacy blob views */
+  .blob-code,
+  .blob-code-inner,
+  .blob-code-marker,
+  .blob-num {
+    font-size: 15px !important;
+    line-height: 24px !important;
+  }
+
+  /* Markdown fenced code blocks (READMEs, issues, PR comments) */
+  .markdown-body pre,
+  .markdown-body pre code {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Inline code snippets in Markdown */
+  .markdown-body code:not(pre code) {
+    font-size: 0.95em !important;
+  }
+}

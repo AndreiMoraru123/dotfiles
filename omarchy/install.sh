@@ -54,7 +54,14 @@ fi
 if [ -f "$DIR/firefox/user.js" ]; then
   for prof in ~/.config/mozilla/firefox/*.default-release ~/.mozilla/firefox/*.default-release; do
     [ -d "$prof" ] || continue
-    grep -Fq 'general.autoScroll' "$prof/user.js" 2>/dev/null || cat "$DIR/firefox/user.js" >> "$prof/user.js"
+    while IFS= read -r line; do
+      [ -n "$line" ] || continue
+      grep -Fq "$line" "$prof/user.js" 2>/dev/null || printf '%s\n' "$line" >> "$prof/user.js"
+    done < "$DIR/firefox/user.js"
+    if [ -f "$DIR/firefox/userContent.css" ]; then
+      mkdir -p "$prof/chrome"
+      cp "$DIR/firefox/userContent.css" "$prof/chrome/userContent.css"
+    fi
   done
 fi
 
