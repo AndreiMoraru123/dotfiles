@@ -1,12 +1,45 @@
 /* Increase GitHub code font size so condensed Iosevka Mayukai Original reads cleanly */
 @-moz-document domain("github.com") {
+  /* Primer design tokens for code blocks & PR diff rows */
+  :root {
+    --text-codeBlock-size: 15px !important;
+    --text-codeBlock-lineHeight: 1.6 !important;
+    --diff-line-height: 24px !important;
+    --diff-line-minimum-height: 24px !important;
+  }
+
   /* Modern React blob viewer, selection overlay, and line numbers */
   .react-code-text,
   .react-line-number,
   .react-blob-textarea,
   #read-only-cursor-text-area,
   .read-only-cursor-text-area,
-  /* PR diffs, commit diffs, blame, and legacy blob views */
+  /* Modern React PR & commit diff viewer (SimpleDiff.module.css camelCase + data-* attrs) */
+  [data-diff-cell],
+  [data-diff-cell] code,
+  [data-diff-text-inner],
+  [data-diff-text-marker],
+  [class*="diffTextCell"],
+  [class*="diffTextCell"] code,
+  [class*="diffText__"],
+  [class*="diffTextInner"],
+  [class*="diffTextMarker"],
+  [class*="diffHunkCell"],
+  [class*="diffHunkCell"] code,
+  [class*="diffLineNumber"],
+  [class*="diffLineNumber"] code,
+  [class*="diffLineNumber"] button,
+  /* Legacy / kebab-case PR diffs, commit diffs, blame, and blob views */
+  .diff-line-row code,
+  .diff-text-cell,
+  .diff-text-cell code,
+  .diff-text-cell .diff-text-inner,
+  .diff-hunk-cell,
+  .diff-hunk-cell code,
+  .diff-line-number,
+  .diff-line-number code,
+  .new-diff-line-number,
+  .new-diff-line-number code,
   .blob-code,
   .blob-code-inner,
   .blob-code-marker,
