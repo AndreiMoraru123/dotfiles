@@ -7,6 +7,8 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_ui_font_size": 18.0,
+  "agent_ui_font_family": "Iosevka Mayukai Original",
   "colorize_brackets": true,
   "cli_default_open_behavior": "existing_window",
   "edit_predictions": {
@@ -21,6 +23,9 @@
     },
   },
   "languages": {
+    "C++": {
+      "language_servers": ["clice", "!clangd"],
+    },
     "Python": {
       "format_on_save": "on",
       "language_servers": [
@@ -42,8 +47,24 @@
       },
     },
   },
+  "lsp": {
+    "clice": {
+      "initialization_options": {
+        // One clice server per cache dir; sharing VS Code's .clice leaves Zed serving nothing
+        "cache_dir": ".clice/zed",
+        // Skip editor-slow tidy checks without the warning; `clice lint` still runs them
+        "diagnostics": { "slow_clang_tidy_checks": false },
+      },
+    },
+  },
   "agent_servers": {
     "claude-acp": {
+      "default_config_options": {
+        "mode": "auto",
+        "fast": false,
+        "effort": "medium",
+        "model": "opus"
+      },
       "type": "registry",
     },
   },
@@ -51,7 +72,7 @@
     "env": {
       "PATH": "\"...:/usr/bin:/bin:...\"",
     },
-    "font_size": 17.0,
+    "font_size": 18.0,
     "font_family": "Iosevka Mayukai Original",
     "blinking": "on",
   },
@@ -90,8 +111,8 @@
     "dark": "Zed (Default)",
   },
   "base_keymap": "VSCode",
-  "ui_font_size": 16,
-  "buffer_font_size": 17.0,
+  "ui_font_size": 18.0,
+  "buffer_font_size": 18.0,
   "theme": {
     "mode": "dark",
     "light": "Ayu Light",
